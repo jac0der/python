@@ -6,7 +6,7 @@
 '''
 import sys
 import os
-from logging_custom import jaclog
+from py_custom import jaclog
 import prime_checker_error as pce
 import prime_checker_constants as pcc
 
@@ -60,7 +60,7 @@ def is_prime(number:int)->bool:
 
     if not isinstance(number, int):
         raise ValueError('Invalid Type: Expected an integer.')
-    
+
     if number < 0:
         raise pce.PrimeCheckerError(pcc.PRIME_NUMBER_INVALID)
 
@@ -82,7 +82,7 @@ def is_prime(number:int)->bool:
         i += 6  # Check numbers in 6k ± 1 form
 
     return True
-  
+
 
 def exit_program(message:str, code:int=0)->None:
     '''
@@ -101,9 +101,9 @@ def main()->None:
     """ Main function to start the isPrime check Program. """
     try:
         logger.info('Starting the Prime Checker Program.')
-        while True:            
+        while True:
             number = get_number()
-            
+
             if is_prime(number):
                 print(f"Result: {number} is Prime")
                 logger.info(f"Result: {number} is Prime")
@@ -113,7 +113,7 @@ def main()->None:
 
     except ValueError as ex:
         logger.error(f"ValueError: {ex}")
-    
+
     except pce.PrimeCheckerError as ex:
         logger.error(f"PrimeCheckerError: {ex}")
 
