@@ -105,10 +105,9 @@ def main()->None:
 
         while guessing:
 
-            tries_counter = gc.TRIES
             random_number = generate_random_number()
 
-            for n in range(gc.TRIES):
+            for remaining in range(gc.TRIES, 0, -1):
 
                 user_number = get_number()        
                 result = compare_numbers(user_number, random_number)
@@ -123,14 +122,12 @@ def main()->None:
                         break
 
                 elif result == GuessResult.LOW:
-                    tries_counter -= 1
-                    print(f"Too low. You have {tries_counter} tries remaining. Try again. \n")
+                    print(f"Too low. You have {remaining - 1} tries remaining. Try again. \n")
 
                 elif result == GuessResult.HIGH:
-                    tries_counter -= 1
-                    print(f"Too high. You have {tries_counter} tries remaining. Try again. \n")
+                    print(f"Too high. You have {remaining -1} tries remaining. Try again. \n")
 
-                if tries_counter == 0:
+                if remaining == 0:
                     print("You have no more tries remaining.")
                 
                     startover = input("Do you want to start over (Y or N)?")
