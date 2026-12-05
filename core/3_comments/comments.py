@@ -8,6 +8,7 @@
 #*** 1 => create a single line comment
 
 # this is a single line comment.
+""" this is also a single line comment """
 
 
 #*** 2 => create a multi line comment
