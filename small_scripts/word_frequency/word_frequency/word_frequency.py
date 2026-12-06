@@ -7,7 +7,7 @@ of string or sentence.
 '''
 import sys
 import os
-from logging_custom import jaclog
+from py_custom import jaclog
 import word_frequency_error as wfe
 import word_frequency_constants as wfc
 
@@ -15,7 +15,7 @@ logger = jaclog.configure('word_frequency', './word_frequency.log')
 
 
 def get_text()->str:
-    """ 
+    """
     Get the text input to count the word occurences. Text is trimmed at start
     and end.
     """
@@ -87,12 +87,12 @@ def generate_word_tally(unique_words: set[str], words: list[str])->dict[str, int
         raise wfe.WordFrequencyError("Invalid input: Expected non-empty set 'unique_words' and non-empty list 'words'.")
 
     return {
-        unique_word:words.count(unique_word) 
-        for unique_word in unique_words 
+        unique_word:words.count(unique_word)
+        for unique_word in unique_words
         if len(unique_word.strip()) > 0
     }
 
-   
+
 def exit_program(message:str, code:int=0)->None:
     '''
     Centralized exit function to handle the program termination.
@@ -110,7 +110,7 @@ def main()->None:
     """ Main function to start the Word Frequency program. """
     try:
         logger.info('Starting Word Frequency Program.')
-        
+
         words = formulate_word_list(get_text())
         print(wfc.TOTAL_WORDS.format(len(words)))
         logger.info(wfc.TOTAL_WORDS.format(len(words)))
@@ -132,7 +132,7 @@ def main()->None:
     except wfe.WordFrequencyError as ex:
         print(f"WordFrequencyError: {ex}")
         logger.error(f"WordFrequencyError: {ex}")
-    
+
     except (KeyboardInterrupt, EOFError):
         print(f"\n{wfc.EXIT_MESSAGE}")
         return
