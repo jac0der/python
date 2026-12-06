@@ -5,6 +5,7 @@
     @datetime:: September 17, 2024 9:00 am (UTC-5)
     @author:: jacoder
 '''
+import bandname_art
 from py_custom import jaclog, jacexit
 
 logger = jaclog.configure('bandname', './bandname.log')
@@ -23,8 +24,6 @@ def generate_band_name()->str:
     '''
     logger.info('Generating the band name from user inputs.')
 
-    print('Welcome to the Band Name Generator.')
-
     city = input("What's the name of the city you grew up in?\n")
     logger.info(f'city entered: {city}')
 
@@ -37,10 +36,26 @@ def generate_band_name()->str:
     return band_name
 
 
+def greeting()->str:
+    """
+        Generate the welcome header art for the band name generator program.
+
+        Args:
+                none
+
+        Returns:
+                str: the art for the band name title.
+    """
+    logger.info('printing band name header art')
+    print(bandname_art.band_name)
+    print('Welcome to the Band Name Generator.')
+
+
 def main()->None:
     """ Main function to start the Band Name Generator program. """
     try:
         logger.info('Starting Band Name Generator Program.')
+        greeting()
         print(generate_band_name())
 
     except (KeyboardInterrupt, EOFError):
