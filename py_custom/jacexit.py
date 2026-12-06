@@ -16,4 +16,5 @@ def exit_program(message:str, logger:Logger, code:int=0)->None:
             code (int): Exit code (0 for normal exit, 1 for errors).
     '''
     logger.info(message)
-    sys.exit(message)
+    print(message)
+    sys.exit(code)
