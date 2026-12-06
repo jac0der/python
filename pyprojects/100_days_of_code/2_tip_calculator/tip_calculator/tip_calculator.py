@@ -6,9 +6,8 @@
     @datetime:: September 18, 2024 5:14 am (UTC-5)
     @author:: jacoder
 '''
-import sys
 import tip_calculator_constants as tcc
-from logging_custom import jaclog
+from py_custom import jaclog, jacexit
 
 logger = jaclog.configure('tip_calculator', './tip_calculator.log')
 
@@ -22,7 +21,7 @@ def get_bill_amount(message:str)->float:
             message (str): The text to display when asking user for input.
 
     Returns:
-            float: The validated bill amount. 
+            float: The validated bill amount.
     '''
     logger.info("Getting bill amount.")
 
@@ -34,12 +33,18 @@ def get_bill_amount(message:str)->float:
             bill:float = float(input(message))
 
             if str(int(bill)) == tcc.EXIT_TRIGGER:
-                exit_program(tcc.EXIT_MESSAGE)
+                jacexit.exit_program(tcc.EXIT_MESSAGE, logger, 0)
+
+            if bill <= 0:
+                print(tcc.INPUT_ZERO_MESSAGE)
+                logger.warning(tcc.INPUT_ZERO_MESSAGE)
+
+                continue
 
             logger.info(f"Bill amount: {bill}")
 
             return bill
-        
+
         except ValueError as ex:
             print(tcc.GET_NUMBER_WARNING.format(tcc.BILL_AMOUNT))
             logger.warning(f'{tcc.GET_NUMBER_WARNING.format(tcc.BILL_AMOUNT)} \n {ex}')
@@ -47,26 +52,30 @@ def get_bill_amount(message:str)->float:
 
 def get_input(message:str, is_tip:bool=False)->int:
     '''
-    Get the percentage tip or amount of patron to split bill among from user, and validate to 
+    Get the percentage tip or amount of patron to split bill among from user, and validate to
     ensure it is a valid numeric int entry.
 
     Args:
             message (str): The text to display when asking user for input.
+            is_tip (bool): Specify if tip is to be added to bill.
 
     Returns:
-            int: The validated tip percentage or patron count. 
+            int: The validated tip percentage or patron count.
     '''
     logger.info("Getting tip percentage or patron count.")
 
     if not isinstance(message, str):
         raise TypeError(f"Invalid Input: Expected Type 'str' for message '{message}' parameter.")
 
+    if not isinstance(is_tip, bool):
+        raise TypeError(f"Invalid Input: Expected Type 'bool' for is_tip '{is_tip}' parameter.")
+
     while True:
         try:
             user_input:int = int(input(message))
 
             if str(user_input) == tcc.EXIT_TRIGGER:
-                exit_program(tcc.EXIT_MESSAGE, 0)
+                jacexit.exit_program(tcc.EXIT_MESSAGE, logger, 0)
 
             if is_tip:
                 if user_input not in tcc.TIP_PERCENTAGES:
@@ -75,7 +84,7 @@ def get_input(message:str, is_tip:bool=False)->int:
                     continue
 
             return user_input
-        
+
         except ValueError as ex:
             print(tcc.GET_NUMBER_WARNING.format(tcc.TIP_PATRON))
             logger.warning(f'{tcc.GET_NUMBER_WARNING.format(tcc.TIP_PATRON)} \n {ex}')
@@ -83,15 +92,15 @@ def get_input(message:str, is_tip:bool=False)->int:
 
 def calculate_pay_amounts()->float:
     '''
-    Function to calculate and split up how much each of a number of 
+    Function to calculate and split up how much each of a number of
     friends/patron is to pay from a bill.
 
     Returns:
 
         float: Amount payable by each patron.
-    '''   
+    '''
     logger.info("Calculating payable amounts.")
-    
+
     bill:float = get_bill_amount("What was the total bill? (0 to quit) $")
 
     tip:int = get_input("What percentage tip would you like to give? (0 to quit) 10, 12, or 15? ", True)
@@ -110,19 +119,6 @@ def calculate_pay_amounts()->float:
     return split_amount
 
 
-def exit_program(message:str, code:int=0)->None:
-    '''
-    Centralized exit function to handle the program termination.
-
-    Args:
-            message (str): Message to display and log when exiting.
-            code (int): Exit code (0 for normal exit, 1 for errors).
-    '''
-    logger.info(message)
-    print(message)
-    sys.exit(code)
-
-
 def main()->None:
     """ Main function to start the Tip Calculator Program. """
     try:
@@ -138,8 +134,7 @@ def main()->None:
         logger.error(f"TypeError: {ex}")
 
     except (KeyboardInterrupt, EOFError):
-        print(f"\n{tcc.EXIT_MESSAGE}")
-        return
+        jacexit.exit_program(f"\n{tcc.EXIT_MESSAGE}", logger, 1)
 
     except Exception:
         logger.exception("Error occurred in main Tip Calculator function.")
