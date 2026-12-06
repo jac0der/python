@@ -22,3 +22,9 @@ print(f'Type of number is {type(number)}')
     Type of cost is <class 'float'>
     Type of number is <class 'complex'>
 '''
+
+#*** 2 => isinstance() - check type compatibility
+if isinstance(age, int):
+    print("yes")
+else:
+    print("no")
