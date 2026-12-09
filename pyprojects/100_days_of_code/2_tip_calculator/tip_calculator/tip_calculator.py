@@ -77,6 +77,10 @@ def get_input(message:str, is_tip:bool=False)->int:
             if str(user_input) == tcc.EXIT_TRIGGER:
                 jacexit.exit_program(tcc.EXIT_MESSAGE, logger, 0)
 
+            if user_input <= 0:
+                print("Number of people must be greater than zero.")
+                continue
+
             if is_tip:
                 if user_input not in tcc.TIP_PERCENTAGES:
                     print(tcc.TIP_PERCENTAGES_WARNING.format(user_input))
