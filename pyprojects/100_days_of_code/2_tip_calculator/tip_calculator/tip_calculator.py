@@ -134,7 +134,7 @@ def main()->None:
         logger.error(f"TypeError: {ex}")
 
     except (KeyboardInterrupt, EOFError):
-        jacexit.exit_program(f"\n{tcc.EXIT_MESSAGE}", logger, 1)
+        jacexit.exit_program(f"\n{tcc.EXIT_MESSAGE}", logger, 0)
 
     except Exception:
         logger.exception("Error occurred in main Tip Calculator function.")
