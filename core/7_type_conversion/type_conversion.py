@@ -7,7 +7,7 @@
 
 # implicit type conversion
 
-#*** 1 => automatic conversion of int to float in addition arithmetic
+#*** 1 => int automatic converted to float during addition
 bill_amount = 145.47
 tip = 5
 
@@ -16,13 +16,14 @@ print(total)        # 150.47
 print(type(total))  # <class 'float'>
 
 
-#*** 2 => automatic conversion of int to float in multiplication arithmetic
+#*** 2 => int automatically converted to float during multiplication
 persons = 25
 cost_per_person = 3.67
 
 product = persons * cost_per_person     # persons (int) is automatically converted to float
 print(product)          # 91.75
 print(type(product))    # <class 'float'>
+
 
 
 #*** 3 => implicit type conversion for integer division - integer division gives float
@@ -33,11 +34,23 @@ portions = fruits / children # result portions is automatically converted into f
 print(portions)         # 2.0
 print(type(portions))   # <class 'float'>
 
+# Notice that even though 14 divided by 7
+# produces a whole number, Python's / operator returns a float.
 
 
-# explicit type conversion
 
-#*** 4 => cast user inpput to perform arithmetic operations
+#*** 4 => Explicit conversion from int to float (without data loss)
+age = 25
+age_float = float(age)
+
+print(age_float)         # 25.0
+print(type(age_float))   # <class 'float'>
+
+
+
+
+#*** 5 => cast user inpput to perform arithmetic operations
+
 floors = input('Enter number of floors: ')
 buildings = input('Enter building amount: ')
 
