@@ -47,9 +47,30 @@ print(age_float)         # 25.0
 print(type(age_float))   # <class 'float'>
 
 
+#*** 5 => Explicit conversion from float to int (without data loss)
+price = 150.0
+
+price_int = int(price)
+
+print(price_int)         # 150
+print(type(price_int))   # <class 'int'>
 
 
-#*** 5 => cast user inpput to perform arithmetic operations
+
+#*** 6 => Explicit conversion with data loss
+#*** Converting float to int causes loss of decimal information
+product_price = 145.99
+
+price_int = int(product_price)
+
+print(price_int)         # 145
+print(type(price_int))   # <class 'int'>
+
+# Data loss
+# The .99 portion is discarded.
+
+
+#*** 7 => cast user inpput to perform arithmetic operations
 
 floors = input('Enter number of floors: ')
 buildings = input('Enter building amount: ')
