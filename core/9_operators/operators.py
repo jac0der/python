@@ -9,11 +9,11 @@
 x,y = 8,2
 
 print(f'sum of {x} and {y}: {x + y}')               # 10
-print(f'difference of {x} and {y}: {x - y}')        # 6    
+print(f'difference of {x} and {y}: {x - y}')        # 6
 print(f'product of {x} and {y}: {x * y}')           # 16
 print(f'division of {x} and {y}: {x / y}')          # 4.0
 print(f'floor division of {x} and {y}: {x // y}')   # 4 - force integer division
-print(f'modulo of {x} and {y}: {x % y}')            # 0    
+print(f'modulo of {x} and {y}: {x % y}')            # 0
 print(f'power of {x} and {y}: {x ** y}')            # 64
 
 
@@ -45,7 +45,7 @@ print(number)
 patient_count = 20
 doctor_count = 18
 
-print(patient_count == doctor_count)    # False     
+print(patient_count == doctor_count)    # False
 print(patient_count != doctor_count)    # True
 print(patient_count > doctor_count)     # True
 print(patient_count < doctor_count)     # False
@@ -56,8 +56,8 @@ print(patient_count <= doctor_count)    # False
 print()
 print('logical ops...', end='\n')
 #*** 4 => logical operators
-print((5 > 2) and (6 >= 6)) # True   
-print((5 < 2) and (6 >= 6)) # False 
+print((5 > 2) and (6 >= 6)) # True
+print((5 < 2) and (6 >= 6)) # False
 print()
 
 print((5 == 5) or (2 > 7))  # True
