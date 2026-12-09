@@ -1,5 +1,5 @@
 '''
-Create a digital coffee simulation machine used to create 
+Create a digital coffee simulation machine used to create
 coffee for customers.
 
 @datetime:: March 17, 2025 1:06 am (UTC-5)
@@ -11,7 +11,7 @@ import typing
 import operator
 from art import logo
 import coffee_data as cd
-from logging_custom import jaclog
+from py_custom import jaclog, jacexit
 import coffee_machine_error as cme
 import coffee_machine_constants as cmc
 
@@ -25,13 +25,13 @@ def display_logo()->None:
 
 
 def generate_resources_report(coffee_machine_resources:dict[str, float])->None:
-    '''
-    Generates a current resource details report for the coffee machine.
+    """
+        Generates a current resource details report for the coffee machine.
 
-    Args:
-            coffee_machine_resources (dict[str, int]): The coffee machine for which to print the 
-                                                       current available coffee resources to make coffee.
-    '''
+        Args:
+                coffee_machine_resources (dict[str, int]): The coffee machine for which to print the
+                                                        current available coffee resources to make coffee.
+    """
     logger.info("Generating current coffee machine resources report.")
 
     if not isinstance(coffee_machine_resources, dict):
@@ -41,7 +41,7 @@ def generate_resources_report(coffee_machine_resources:dict[str, float])->None:
         raise cme.CoffeeMachineError(f"Invalid Input: 'coffee_machine_resources' parameter cannot be empty.")
 
     for key, value in coffee_machine_resources.items():
-        
+
         if key != "money":
 
             if key in ['water', 'milk']:
@@ -59,14 +59,14 @@ def generate_resources_report(coffee_machine_resources:dict[str, float])->None:
 
 def validate_coffee_order(coffee_order:str, menu:dict[str,dict])->dict:
     '''
-    Validating the coffee order to ensure customer's coffee order
-    is on the coffee menu.
+        Validating the coffee order to ensure customer's coffee order
+        is on the coffee menu.
 
-    Args:
-            coffee_order (str): The customer's coffee order.
-            menu (dict[str,dict]): The coffee menu from which customer makes order.
-    Returns:
-            dict: The customer's coffee order - ingredients used to make the order and cost. 
+        Args:
+                coffee_order (str): The customer's coffee order.
+                menu (dict[str,dict]): The coffee menu from which customer makes order.
+        Returns:
+                dict: The customer's coffee order - ingredients used to make the order and cost.
     '''
     logger.info("Validating coffee order.")
     if not isinstance(coffee_order, str):
@@ -87,20 +87,20 @@ def validate_coffee_order(coffee_order:str, menu:dict[str,dict])->dict:
 
 
 def coffee_order()->dict[str,typing.Any]:
-    '''
-    Gets the type of coffee customer ordered to be made.
+    """
+        Gets the type of coffee customer ordered to be made.
 
-    Returns:
-            dict: The customer's coffee order - ingredients used to make the order and cost. 
-    '''
+        Returns:
+                dict: The customer's coffee order - ingredients used to make the order and cost.
+    """
     logger.info("Getting customer coffee order.")
 
     while True:
         try:
-            coffee_order = input("What would you like? (espresso/latte/cappuccino) (off to quit): ").strip().lower()
+            coffee_order:str = input("What would you like? (espresso/latte/cappuccino) (off to quit): ").strip().lower()
 
             if coffee_order == cmc.EXIT_TRIGGER:
-                exit_program(cmc.EXIT_MESSAGE, 0)
+                jacexit.exit_program(cmc.EXIT_MESSAGE, logger, 0)
 
             if coffee_order == cmc.REPORT_TRIGGER:
                 generate_resources_report(cd.resources)
@@ -117,7 +117,7 @@ def coffee_order()->dict[str,typing.Any]:
             else:
                 print(cmc.ORDER_VALIDATION_WARNING.format(coffee_order))
                 logger.warning(cmc.ORDER_VALIDATION_WARNING.format(coffee_order))
-    
+
         except cme.CoffeeMachineError as ex:
             logger.warning(f"CoffeeMachineError: {ex}")
 
@@ -127,16 +127,16 @@ def coffee_order()->dict[str,typing.Any]:
 
 
 def check_coffee_machine_resources(ordered_coffee:dict[str,int], coffee_machine:dict[str,float])->str:
-   '''
-    Check if coffee machine has sufficient ingredient resources to make the customer's
-    coffee order.
+   """
+        Check if coffee machine has sufficient ingredient resources to make the customer's
+        coffee order.
 
-    Args:
-            ordered_coffee (dict[str,int]): The coffee order of customer.
-            coffee_machine (dict[str,int]): The coffee machine current available ingredient amounts.
-    Returns:
-            str: The first insufficient coffee ingredient from the current coffee machine ingredient amounts.
-   '''
+        Args:
+                ordered_coffee (dict[str,int]): The coffee order of customer.
+                coffee_machine (dict[str,int]): The coffee machine current available ingredient amounts.
+        Returns:
+                str: The first insufficient coffee ingredient from the current coffee machine ingredient amounts.
+   """
    logger.info(f"Checking if coffee machine has sufficient ingredients to make '{ordered_coffee}'")
 
    if not isinstance(ordered_coffee, dict) or not isinstance(coffee_machine,dict):
@@ -153,19 +153,19 @@ def check_coffee_machine_resources(ordered_coffee:dict[str,int], coffee_machine:
 
 
 def get_coin_total(coin_amounts:dict[str,int], coffee_machine_coins:dict[str,float])->float:
-    '''
-    Calculate the total coins dollar value entered by customer
-    to pay for their coffee order.
+    """
+        Calculate the total coins dollar value entered by customer
+        to pay for their coffee order.
 
-    Args:
-            coin_amounts (dict[str,int]): The total amount of coins enetred by customer for
-                                          each coin (quarter, dime etc...)
-            
-            coffee_machine_coins (dict[str,float]): The coffee machine coins dollar value associations.
-                                                    Ex. quarters: 0.25, dimes: 0.10 etc...
-    Returns:
-            float: Calculated dollar value for amount of coins entered into coffee machine.
-    '''
+        Args:
+                coin_amounts (dict[str,int]): The total amount of coins enetred by customer for
+                                            each coin (quarter, dime etc...)
+
+                coffee_machine_coins (dict[str,float]): The coffee machine coins dollar value associations.
+                                                        Ex. quarters: 0.25, dimes: 0.10 etc...
+        Returns:
+                float: Calculated dollar value for amount of coins entered into coffee machine.
+    """
     logger.info(f"Tallying coins total for {coin_amounts}.")
 
     if not isinstance(coin_amounts, dict):
@@ -185,10 +185,10 @@ def get_coin_total(coin_amounts:dict[str,int], coffee_machine_coins:dict[str,flo
 
 def stock_coffee_machine()->dict[str, float]:
     '''
-    Stock the coffee machine with additional ingredients.
+        Stock the coffee machine with additional ingredients.
 
-    Returns:
-            dict[str,float]: The stocked coffee machine.
+        Returns:
+                dict[str,float]: The stocked coffee machine.
     '''
     logger.info("Stocking coffee machine")
 
@@ -205,7 +205,7 @@ def stock_coffee_machine()->dict[str, float]:
 
             except ValueError as ex:
                 print(f"")
-                logger.warning(f"Invalid amotn entered, expecting an interger value.")
+                logger.warning(f"Invalid amount entered, expecting an interger value.")
 
 
     coffee_machine = update_coffee_machine(additional_ingredients, cd.resources, False)
@@ -214,19 +214,19 @@ def stock_coffee_machine()->dict[str, float]:
 
 
 def update_coffee_machine(coffee_ingredients:dict[str,int], coffee_machine:dict[str, float], unstock:bool=False)->dict[str,float]:
-    '''
-    Updating the coffee machin resource ingredients.
+    """
+        Updating the coffee machine resource ingredients.
 
-    Args:
-            coffee_ingredients (dict[str,int]): The dictionary of coffee ingredients to be used to update the
-                                                coffee machine with.
-            coffee_machine (dict[str,float]): The coffee machine coffee ingredients being updated.
-            unstock (bool): If True, reduce the coffee machine ingredients by the coffee_ingredients, otherwise,
-                            If False, stock or increase the coffee machin ingredients with the coffee_ingredients.
-    Returns:
-            dict[str,float]: The updated coffee machine with new ingredient values.
-    '''
-    logger.info("Updating the Coffee Machine resource ingredients.")    
+        Args:
+                coffee_ingredients (dict[str,int]): The dictionary of coffee ingredients to be used to update the
+                                                    coffee machine with.
+                coffee_machine (dict[str,float]): The coffee machine coffee ingredients being updated.
+                unstock (bool): If True, reduce the coffee machine ingredients by the coffee_ingredients, otherwise,
+                                If False, stock or increase the coffee machin ingredients with the coffee_ingredients.
+        Returns:
+                dict[str,float]: The updated coffee machine with new ingredient values.
+    """
+    logger.info("Updating the Coffee Machine resource ingredients.")
 
     if not isinstance(coffee_ingredients, dict) or not isinstance(coffee_machine, dict):
         raise TypeError(f"Invalid Type for coffee_ingredients or coffee_machine. Expected a dictionary value.")
@@ -252,12 +252,12 @@ def update_coffee_machine(coffee_ingredients:dict[str,int], coffee_machine:dict[
 
 
 def process_payment(ordered_coffee:dict[str,typing.Any])->None:
-    '''
-    Process the payment for coffee in coins.
+    """
+        Process the payment for coffee in coins.
 
-    Args:
-            ordered_coffee (dict[str,typing.Any]): The customer's coffee order being paid for.
-    '''
+        Args:
+                ordered_coffee (dict[str,typing.Any]): The customer's coffee order being paid for.
+    """
     logger.info(f"Processing payment for '{ordered_coffee}'")
 
     if not isinstance(ordered_coffee, dict):
@@ -286,16 +286,16 @@ def process_payment(ordered_coffee:dict[str,typing.Any])->None:
             except ValueError as ex:
                 print(cmc.COIN_AMOUNT_WARNING.format(coin))
                 logger.warning(cmc.COIN_AMOUNT_WARNING.format(coin))
-            
+
             except cme.CoffeeMachineError as ex:
                 print(cmc.COIN_AMOUNT_NUMBER_WARNING.format(coin))
                 logger.warning(f"CoffeeMachineError: {ex}")
 
         coin_entry = True
-    
+
     logger.info(f"coin_amounts is: {coin_amounts}")
 
-    dollar_value = get_coin_total(coin_amounts, cmc.COINS)
+    dollar_value:float = get_coin_total(coin_amounts, cmc.COINS)
 
     coffee_cost:float = ordered_coffee['cost']
     logger.info(f"Cost for {cmc.ORDERED_COFFEE}: ${coffee_cost}")
@@ -317,19 +317,6 @@ def process_payment(ordered_coffee:dict[str,typing.Any])->None:
     cd.resources = update_coffee_machine(ordered_coffee['ingredients'], cd.resources, True)
     cd.resources['money'] = round(operator.add(cd.resources['money'], coffee_cost),2)
     logger.info(f"Updated coffee machine profit: {cd.resources}")
-        
-
-def exit_program(message:str, code:int=0)->None:
-    '''
-    Centralized exit function to handle program termination.
-
-    Args:
-            message (str): Message to display and log when exiting.
-            code (int): Exit code (0 for normal exit, 1 for errors).
-    '''
-    logger.info(message)
-    print(message)
-    sys.exit(code)
 
 
 def main()->None:
@@ -337,8 +324,8 @@ def main()->None:
     try:
         logger.info("Starting the coffee machine program.")
         display_logo()
-        
-        while True:                        
+
+        while True:
             ordered_coffee:dict[str, typing.Any] = coffee_order()
 
             sufficient_ingredients:str = check_coffee_machine_resources(ordered_coffee['ingredients'], cd.resources)
@@ -354,7 +341,7 @@ def main()->None:
 
     except cme.CoffeeMachineError as ex:
         logger.exception(f"CoffeeMachineError: {ex}")
-   
+
     except (KeyboardInterrupt, EOFError):
         print(f"\n{cmc.EXIT_MESSAGE}")
         return

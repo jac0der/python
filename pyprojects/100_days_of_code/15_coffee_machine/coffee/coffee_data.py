@@ -29,5 +29,6 @@ resources = {
     "water": 300,
     "milk": 200,
     "coffee": 100,
-    "money": 0.0
+    "money": 0.0 # how much money the machine makes each time
+                 # an order is placed by a customer
 }
