@@ -1,5 +1,6 @@
 import logging
 from coffee import Coffee
+import coffee_machine_error as cme
 
 logger = logging.getLogger("coffeeoop.menu")
 
@@ -34,22 +35,34 @@ class Menu:
         return tuple(self.__menu)
 
 
-    def find_drink(self, order_name: str)->Coffee:
+    def find_drink(self, order_name: str) -> Coffee | None:
         """
             Get a coffee flavour from the menu.
 
             Args:
                     order_name (str): The name of the coffee to retrieve.
             Returns:
-                    Coffee: The actual Coffee object which match the coffe name
-                            being searched for, otherwise, None.
+                    Coffee | None: The matching Coffee object, or None
+                                    if no matching coffee is found.
+            Raises:
+                TypeError: If order_name is not a string.
+                CoffeeMachineError: If order_name is empty.
         """
-        logger.info(f'Searching for coffee flavour {order_name} on coffee menu.')
+        if not isinstance(order_name, str):
+            raise TypeError("Invalid Type for 'order_name': Expected a string value.")
+
+        order_name = order_name.strip()
+
+        if not order_name:
+            raise cme.CoffeeMachineError("Invalid Input: 'order_name' cannot be empty.")
+
+        logger.info("Searching for coffee flavour '%s'.", order_name)
 
         for coffee in self.__menu:
 
-            if coffee.name == order_name.strip():
-                logger.info(f'Found coffee {coffee} on coffee menu.')
+            if coffee.name.casefold() == order_name.casefold():
+                logger.info("Found coffee '%s' on the menu.", coffee.name)
                 return coffee
 
+        logger.warning("Coffee flavour '%s' was not found.", order_name)
         return None

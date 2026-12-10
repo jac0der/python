@@ -7,6 +7,7 @@
 from coffee_machine import CoffeeMachine
 import coffee_constants as const
 from py_custom import jaclog, jacexit
+import coffee_machine_error as cme
 
 logger = jaclog.configure('coffeeoop', './coffeeoop.log')
 
@@ -21,8 +22,15 @@ def main()->None:
         menu = coffeemachine.menu.menuitems
 
 
-        for coffee in menu:
-            print(vars(coffee))
+        # for coffee in menu:
+        #     print(vars(coffee))
+
+        # print(coffeemachine.menu.find_drink('latte'))
+    except TypeError as ex:
+        logger.exception(f"TypeError: {ex}")
+
+    except cme.CoffeeMachineError as ex:
+        logger.exception(f"CoffeeMachineError: {ex}")
 
     except (KeyboardInterrupt, EOFError):
         jacexit.exit_program(f"\n{const.EXIT_MESSAGE}", logger, 0)
