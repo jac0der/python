@@ -32,7 +32,7 @@ def get_user_input()->str:
                     - turn off machine
     """
     logger.info('Getting user order input.')
-    user_input:str = input('What would you like? (espresso/latte/cappuccino) (off to quit): ').strip().lower()
+    user_input:str = input('\nWhat would you like? (espresso/latte/cappuccino) (off to quit): ').strip().lower()
 
     logger.info("user order request is '%s'", user_input)
 
@@ -48,13 +48,36 @@ def main()->None:
 
         # initialize coffee machine and get menu items
         coffeemachine: CoffeeMachine = CoffeeMachine()
-        menu = coffeemachine.menu.menuitems
+        #menu = coffeemachine.menu.menuitems
 
         while True:
             order_request = get_user_input()
 
             if order_request == const.EXIT_TRIGGER:
                 jacexit.exit_program(const.EXIT_MESSAGE, logger, 0)
+
+            elif order_request == const.REPORT_TRIGGER:
+                print(coffeemachine)
+
+            else:
+                coffee = coffeemachine.menu.find_drink(order_request)
+
+                if coffee is None:
+                    print(f"Sorry, coffee '{order_request}' is not available.\n")
+                    continue
+
+                # found coffee so check resources
+                has_sufficient_resources, insufficient_resources = coffeemachine.check_resources(coffee.ingredients)
+
+                if has_sufficient_resources:
+                    print("Resources are sufficient.")
+                    logger.info("Resources are sufficient.")
+
+                else:
+                    for message in insufficient_resources:
+                        print(message)
+
+
         # for coffee in menu:
         #     print(vars(coffee))
 

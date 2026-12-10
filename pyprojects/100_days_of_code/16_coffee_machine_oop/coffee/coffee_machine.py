@@ -1,5 +1,6 @@
 import logging
 from menu import Menu
+import coffee_machine_error as cme
 
 logger = logging.getLogger("coffeeoop.coffee_machine")
 
@@ -11,10 +12,13 @@ class CoffeeMachine:
         logger.info("Initializing coffee machine.")
 
         # initialize coffee machine resources
-        self.water = 300
-        self.milk = 200
-        self.coffee = 100
-        self.money = 0.0
+        self.__resources: dict[str, int] = {
+            "water": 300,
+            "milk": 200,
+            "coffee": 100
+        }
+
+        self.__money = 0.0
 
         # initialize coffee machine menu
         self.menu = Menu()
@@ -22,11 +26,42 @@ class CoffeeMachine:
         logger.info("Coffee machine initialized successfully.")
 
 
+    def check_resources(self, ingredients:dict[str, int])->tuple[bool, list[str]]:
+        """
+            Check whether the coffee machine has sufficient resources
+            to prepare the requested coffee.
+
+            Args:
+                ingredients: Ingredients required for the coffee.
+
+            Returns:
+                tuple[bool, list[str]]: Whether sufficient resources
+                are available and any insufficient resource messages.
+        """
+        logger.info('Checking coffee machine resources.')
+
+        insufficient_resources: list[str] = []
+
+        for ingredient, amount in ingredients.items():
+
+            if ingredient not in self.__resources:
+                raise cme.CoffeeMachineError(f"Unknown ingredient: {ingredient}")
+
+            if amount > self.__resources[ingredient]:
+                insufficient_resources.append(f"Sorry, there is not enough {ingredient}.")
+
+                logger.warning("Insufficient %s.", ingredient)
+
+        has_sufficient_resource = not insufficient_resources
+
+        return (has_sufficient_resource, insufficient_resources)
+
+
     def __str__(self):
         """ Generate a string representation (report) of the CoffeeMachine Object """
         logger.info('Generating CoffeeMachine report')
 
-        return (f"Water: {self.water}ml\n"
-                f"Milk: {self.milk}ml\n"
-                f"Coffee: {self.coffee}g\n"
-                f"Money: ${self.money}")
+        return (f"Water: {self.__resources["water"]}ml\n"
+                f"Milk: {self.__resources["milk"]}ml\n"
+                f"Coffee: {self.__resources["coffee"]}g\n"
+                f"Money: ${self.__money}\n")
