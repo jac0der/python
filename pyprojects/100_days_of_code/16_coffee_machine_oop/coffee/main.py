@@ -21,8 +21,8 @@ def main()->None:
         menu = coffeemachine.menu.menuitems
 
 
-        # for coffee in menu:
-        #      print(vars(coffee))
+        for coffee in menu:
+            print(vars(coffee))
 
     except (KeyboardInterrupt, EOFError):
         jacexit.exit_program(f"\n{const.EXIT_MESSAGE}", logger, 0)
