@@ -70,8 +70,9 @@ def main()->None:
                 has_sufficient_resources, insufficient_resources = coffeemachine.check_resources(coffee.ingredients)
 
                 if has_sufficient_resources:
-                    print("Resources are sufficient.")
-                    logger.info("Resources are sufficient.")
+                    logger.info("Resources are sufficient. Please insert coins.")
+
+                    coffeemachine.process_payment(coffee.cost)
 
                 else:
                     for message in insufficient_resources:
