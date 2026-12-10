@@ -13,7 +13,7 @@ import art
 logger = jaclog.configure('coffeeoop', './coffeeoop.log')
 
 
-def greeting()->None:
+def header()->None:
     """
         Prints the program's header art.
     """
@@ -26,11 +26,14 @@ def main()->None:
     try:
         logger.info("Starting the coffee machine program.")
 
-        greeting()
+        header()
 
         # initialize coffee machine and get menu items
         coffeemachine: CoffeeMachine = CoffeeMachine()
         menu = coffeemachine.menu.menuitems
+
+        #while True:
+           # pass
 
 
         # for coffee in menu:
