@@ -21,6 +21,24 @@ def header()->None:
     print(art.header_art)
 
 
+def get_user_input()->str:
+    """
+        Get the order request from user.
+
+        Returns:
+                str: the request from user which may be either:
+                    - a coffee request
+                    - coffee machine report
+                    - turn off machine
+    """
+    logger.info('Getting user order input.')
+    user_input:str = input('What would you like? (espresso/latte/cappuccino) (off to quit): ').strip().lower()
+
+    logger.info("user order request is '%s'", user_input)
+
+    return user_input
+
+
 def main()->None:
     """ Main function to start the Coffee Machine Program. """
     try:
@@ -32,10 +50,11 @@ def main()->None:
         coffeemachine: CoffeeMachine = CoffeeMachine()
         menu = coffeemachine.menu.menuitems
 
-        #while True:
-           # pass
+        while True:
+            order_request = get_user_input()
 
-
+            if order_request == const.EXIT_TRIGGER:
+                jacexit.exit_program(const.EXIT_MESSAGE, logger, 0)
         # for coffee in menu:
         #     print(vars(coffee))
 
