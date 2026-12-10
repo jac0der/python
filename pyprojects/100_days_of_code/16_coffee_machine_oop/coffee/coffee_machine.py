@@ -20,6 +20,13 @@ class CoffeeMachine:
 
         self.__money = 0.0
 
+        self.__coins: dict[str, float] ={
+            'quarters': 0.25,
+            'dimes': 0.10,
+            'nickles': 0.05,
+            'pennies':0.01
+        }
+
         # initialize coffee machine menu
         self.menu = Menu()
 
@@ -55,6 +62,15 @@ class CoffeeMachine:
         has_sufficient_resource = not insufficient_resources
 
         return (has_sufficient_resource, insufficient_resources)
+
+
+    def process_payment(self, coffee_cost:float)->True:
+        """
+
+        """
+        logger.info('Processing order payment.')
+        print("Please insert coins.\n")
+        print(coffee_cost)
 
 
     def __str__(self):
