@@ -8,14 +8,25 @@ from coffee_machine import CoffeeMachine
 import coffee_constants as const
 from py_custom import jaclog, jacexit
 import coffee_machine_error as cme
+import art
 
 logger = jaclog.configure('coffeeoop', './coffeeoop.log')
+
+
+def greeting()->None:
+    """
+        Prints the program's header art.
+    """
+    logger.info('Printing header art.')
+    print(art.header_art)
 
 
 def main()->None:
     """ Main function to start the Coffee Machine Program. """
     try:
         logger.info("Starting the coffee machine program.")
+
+        greeting()
 
         # initialize coffee machine and get menu items
         coffeemachine: CoffeeMachine = CoffeeMachine()
