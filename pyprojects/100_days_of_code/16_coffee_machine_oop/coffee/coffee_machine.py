@@ -66,7 +66,13 @@ class CoffeeMachine:
 
     def process_payment(self, coffee_cost:float)->True:
         """
+            Accept the coins from customer used to pay for the selected coffee drink.
 
+            Args:
+                    coffee_cost (float): The cost to make the selected coffee.
+
+            Returns:
+                    True if enough coins were inserted for coffee purchase, otherwise, false.
         """
         logger.info('Processing order payment.')
         print("Please insert coins.\n")
