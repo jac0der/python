@@ -36,15 +36,17 @@ def generate_resources_report(coffee_machine_resources: dict[str, float]) -> Non
 
     if not isinstance(coffee_machine_resources, dict):
         raise TypeError(
-            f"Invalid Type for 'coffee_machine_resources': Expected a dictionary value."
+            "Invalid Type for 'coffee_machine_resources': Expected a dictionary value."
         )
 
     if len(coffee_machine_resources) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'coffee_machine_resources' parameter cannot be empty."
+            "Invalid Input: 'coffee_machine_resources' parameter cannot be empty."
         )
 
     for key, value in coffee_machine_resources.items():
+        unit = ""
+
         if key != "money":
             if key in ["water", "milk"]:
                 unit = "ml"
@@ -72,14 +74,14 @@ def validate_coffee_order(coffee_order: str, menu: dict[str, dict]) -> dict:
     """
     logger.info("Validating coffee order.")
     if not isinstance(coffee_order, str):
-        raise TypeError(f"Invalid Type for 'coffee_order': Expected a string value.")
+        raise TypeError("Invalid Type for 'coffee_order': Expected a string value.")
 
     if not isinstance(menu, dict):
-        raise TypeError(f"Invalid Type for 'menu': Expected a dictionary value.")
+        raise TypeError("Invalid Type for 'menu': Expected a dictionary value.")
 
     if len(coffee_order) == 0 or len(menu) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'coffee_order' or 'menu' parameters cannot be empty."
+            "Invalid Input: 'coffee_order' or 'menu' parameters cannot be empty."
         )
 
     coffee_item = menu.get(coffee_order)
@@ -155,12 +157,12 @@ def check_coffee_machine_resources(
 
     if not isinstance(ordered_coffee, dict) or not isinstance(coffee_machine, dict):
         raise TypeError(
-            f"Invalid Type for ordered_coffee or coffee_machine. Expected a dictionary value."
+            "Invalid Type for ordered_coffee or coffee_machine. Expected a dictionary value."
         )
 
     if len(ordered_coffee) == 0 or len(coffee_machine) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'ordered_coffee' or 'coffee_machine' parameters cannot be empty."
+            "Invalid Input: 'ordered_coffee' or 'coffee_machine' parameters cannot be empty."
         )
 
     for ingredient, ingredient_amount in ordered_coffee.items():
@@ -189,11 +191,11 @@ def get_coin_total(
     logger.info(f"Tallying coins total for {coin_amounts}.")
 
     if not isinstance(coin_amounts, dict):
-        raise TypeError(f"Invalid Type for coin_amounts. Expected a dictionary value.")
+        raise TypeError("Invalid Type for coin_amounts. Expected a dictionary value.")
 
     if len(coin_amounts) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'coin_amounts' parameter cannot be empty."
+            "Invalid Input: 'coin_amounts' parameter cannot be empty."
         )
 
     total: float = 0
@@ -225,8 +227,9 @@ def stock_coffee_machine() -> dict[str, float]:
                 break
 
             except ValueError as ex:
-                print(f"")
-                logger.warning(f"Invalid amount entered, expecting an interger value.")
+                logger.warning(
+                    f"Invalid amount entered, expecting an interger value. \n {ex}"
+                )
 
     coffee_machine = update_coffee_machine(additional_ingredients, cd.resources, False)
 
@@ -254,15 +257,15 @@ def update_coffee_machine(
 
     if not isinstance(coffee_ingredients, dict) or not isinstance(coffee_machine, dict):
         raise TypeError(
-            f"Invalid Type for coffee_ingredients or coffee_machine. Expected a dictionary value."
+            "Invalid Type for coffee_ingredients or coffee_machine. Expected a dictionary value."
         )
 
     if not isinstance(unstock, bool):
-        raise TypeError(f"Invalid Type for unstock. Expected a boolean value.")
+        raise TypeError("Invalid Type for unstock. Expected a boolean value.")
 
     if len(coffee_ingredients) == 0 or len(coffee_machine) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'coffee_ingredients' or 'coffee_machine' parameters cannot be empty."
+            "Invalid Input: 'coffee_ingredients' or 'coffee_machine' parameters cannot be empty."
         )
 
     logger.info(f"Initial coffee machine: {coffee_machine}")
@@ -291,21 +294,19 @@ def process_payment(ordered_coffee: dict[str, typing.Any]) -> None:
     logger.info(f"Processing payment for '{ordered_coffee}'")
 
     if not isinstance(ordered_coffee, dict):
-        raise TypeError(
-            f"Invalid Type for ordered_coffee. Expected a dictionary value."
-        )
+        raise TypeError("Invalid Type for ordered_coffee. Expected a dictionary value.")
 
     if len(ordered_coffee) == 0:
         raise cme.CoffeeMachineError(
-            f"Invalid Input: 'ordered_coffee' parameter cannot be empty."
+            "Invalid Input: 'ordered_coffee' parameter cannot be empty."
         )
 
     print("Please insert coins.")
 
     coin_entry: bool = True
-    coin_amounts: dict = dict()
+    coin_amounts: dict = {}
 
-    for coin in cmc.COINS.keys():
+    for coin in cmc.COINS:  # Iterating directly over a dictionary returns its keys by default, so .keys() is unnecessary.
         while coin_entry:
             try:
                 coin_amount = int(input(f"How many {coin}?: ").strip())
@@ -374,11 +375,11 @@ def main() -> None:
 
             process_payment(ordered_coffee)
 
-    except TypeError as ex:
-        logger.exception(f"TypeError: {ex}")
+    except TypeError:
+        logger.exception("TypeError: ")
 
-    except cme.CoffeeMachineError as ex:
-        logger.exception(f"CoffeeMachineError: {ex}")
+    except cme.CoffeeMachineError:
+        logger.exception("CoffeeMachineError: Coffee machine operation failed.")
 
     except (KeyboardInterrupt, EOFError):
         print(f"\n{cmc.EXIT_MESSAGE}")
