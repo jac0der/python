@@ -79,7 +79,9 @@ def main() -> None:
                 if has_sufficient_resources:
                     logger.info("Resources are sufficient. Please insert coins.")
 
-                    coffeemachine.process_payment(coffee.cost)
+                    inserted_coins = coffeemachine.collect_coins()
+                    print(inserted_coins)
+                    # coffeemachine.process_payment(coffee.cost)
 
                 else:
                     for message in insufficient_resources:

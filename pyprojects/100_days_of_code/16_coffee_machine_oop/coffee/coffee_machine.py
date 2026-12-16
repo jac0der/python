@@ -1,4 +1,5 @@
 import logging
+from cmath import log
 
 import coffee_machine_error as cme
 from menu import Menu
@@ -70,8 +71,58 @@ class CoffeeMachine:
                 True if enough coins were inserted for coffee purchase, otherwise, false.
         """
         logger.info("Processing order payment.")
-        print("Please insert coins.\n")
-        print(coffee_cost)
+
+        if not isinstance(coffee_cost, float):
+            raise TypeError("Invalid Type for 'coffee_cost': Expected a float value.")
+
+        if coffee_cost <= 0:
+            raise cme.CoffeeMachineError(
+                f"Invalid coffee cost of: {coffee_cost}. Cost must be more than $0."
+            )
+
+        return True
+
+    def collect_coins(self) -> dict[str, int]:
+        """
+        Ask the customer for the coins to pay for the coffee.
+
+        Returns:
+                dict[str, int]: dictionary storing each coin entered and the amount.
+        """
+        logger.info("Collecting coins from customer.")
+        customer_coins = {}
+
+        print("Please insert coins.")
+
+        for coin in self.__coins:
+            while True:
+                try:
+                    logger.info(f"Getting coin amount for {coin}.")
+
+                    inserted_coin = int(input(f"How many {coin}?: ").strip())
+                    logger.info(f"{coin} amount inserted: {inserted_coin}")
+
+                    if inserted_coin <= 0:
+                        logger.warning(
+                            f"Invalid entry for {coin}. Please enter a positive interger value. \n"
+                        )
+                        print(
+                            f"Invalid entry for {coin}. Please enter a positive interger value. \n"
+                        )
+                        continue
+
+                    customer_coins[coin] = inserted_coin
+                    break
+
+                except ValueError as ex:
+                    logger.warning(
+                        f"Invalid entry for {coin}. Please enter an interger value. \n {ex}"
+                    )
+                    print(
+                        f"Invalid entry for {coin}. Please enter an interger value. \n {ex}"
+                    )
+
+        return customer_coins
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
