@@ -124,6 +124,30 @@ class CoffeeMachine:
 
         return customer_coins
 
+    def calculate_payment(self, inserted_coins: dict[str, int]) -> float:
+        """
+        Calculate the total value amount from the customer's inserted coins.
+
+        Args:
+            inserted_coins (dict[str, int]): The dictionary mapping the inserted coins and
+                                             amount entered.
+
+        Returns:
+                int: the total value amount from the coins entered.
+        """
+        logger.info("Calculating payment from inserted coins.")
+
+        if not isinstance(inserted_coins, dict):
+            raise TypeError(
+                "Invalid Type for 'inserted_coins': Expected a dictionary value."
+            )
+
+        payment: float = 0.0
+        for coin, amount in inserted_coins.items():
+            payment = payment + (amount * self.__coins[coin])
+
+        return payment
+
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
         logger.info("Generating CoffeeMachine report")

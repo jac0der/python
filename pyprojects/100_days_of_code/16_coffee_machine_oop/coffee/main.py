@@ -79,8 +79,13 @@ def main() -> None:
                 if has_sufficient_resources:
                     logger.info("Resources are sufficient. Please insert coins.")
 
-                    inserted_coins = coffeemachine.collect_coins()
+                    inserted_coins: dict[str, int] = coffeemachine.collect_coins()
+                    payment_total: float = coffeemachine.calculate_payment(
+                        inserted_coins
+                    )
+
                     print(inserted_coins)
+                    print(payment_total)
                     # coffeemachine.process_payment(coffee.cost)
 
                 else:
