@@ -80,13 +80,23 @@ def main() -> None:
                     logger.info("Resources are sufficient. Please insert coins.")
 
                     inserted_coins: dict[str, int] = coffeemachine.collect_coins()
+                    logger.info("Inserted coins: %s", inserted_coins)
+
                     payment_total: float = coffeemachine.calculate_payment(
                         inserted_coins
                     )
 
-                    print(inserted_coins)
-                    print(payment_total)
-                    coffeemachine.process_payment(coffee.cost, payment_total)
+                    is_payment_valid: bool = coffeemachine.validate_payment(
+                        coffee.cost, payment_total
+                    )
+
+                    if is_payment_valid:
+                        logger.info(
+                            "Payment of %s successfully validated.", payment_total
+                        )
+
+                    else:
+                        print("Sorry that's not enough money. Money refunded.")
 
                 else:
                     for message in insufficient_resources:

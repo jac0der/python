@@ -176,7 +176,7 @@ class CoffeeMachine:
                 TypeError: If an invalid argument type is provided.
                 CoffeeMachineError: If a negative coffee_cost or total_payment is provided.
         """
-        logger.info("Processing order payment.")
+        logger.info("Validating order payment.")
 
         if not isinstance(coffee_cost, float):
             raise TypeError("Invalid Type for 'coffee_cost': Expected a float value.")
@@ -191,10 +191,10 @@ class CoffeeMachine:
 
         if total_payment < 0:
             raise cme.CoffeeMachineError(
-                f"Invalid total payment of: {total_payment}. Total payment must be more than $0."
+                f"Invalid total payment of: {total_payment}. Total payment cannot be negative."
             )
 
-        return True
+        return total_payment >= coffee_cost
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
