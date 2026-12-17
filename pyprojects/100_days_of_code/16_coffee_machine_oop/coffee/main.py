@@ -94,7 +94,7 @@ def main() -> None:
                         print(f"Here is ${change} dollars in change.")
 
                     if is_order_processed:
-                        print("making coffee...")
+                        coffeemachine.make_coffee(coffee)
 
                 else:
                     for message in insufficient_resources:

@@ -1,6 +1,7 @@
 import logging
 
 import coffee_machine_error as cme
+from coffee import Coffee
 from menu import Menu
 
 logger = logging.getLogger("coffeeoop.coffee_machine")
@@ -234,6 +235,22 @@ class CoffeeMachine:
         logger.debug("Change owed: $%.2f", change)
 
         return (True, change)
+
+    def make_coffee(self, coffee: Coffee) -> None:
+        """
+        Make the coffee order and reduce the resources based on the ingredients
+        used to make coffee.
+
+        Args:
+            coffee: The coffee to make.
+
+        Raises:
+                TypeError: If an invalid argument type is provided.
+        """
+        logger.info("Making coffee.")
+
+        if not isinstance(coffee, Coffee):
+            raise TypeError("Invalid Type for 'coffee': Expected a Coffee object.")
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
