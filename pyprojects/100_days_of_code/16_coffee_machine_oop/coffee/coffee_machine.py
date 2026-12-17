@@ -160,24 +160,38 @@ class CoffeeMachine:
 
         return payment
 
-    def process_payment(self, coffee_cost: float) -> True:
+    def process_payment(self, coffee_cost: float, total_payment: float) -> bool:
         """
-        Accept the coins from customer used to pay for the selected coffee drink.
+        Evaluate whether or not payment entered by customer is sufficient to purchase coffee.
 
         Args:
                 coffee_cost (float): The cost to make the selected coffee.
+                total_payment (float): Total monetary amount from coins inserted
+                                       by customer.
 
         Returns:
-                True if enough coins were inserted for coffee purchase, otherwise, false.
+                True if total payment covers cost of coffee, otherwise, false.
+
+        Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If a negative coffee_cost or total_payment is provided.
         """
         logger.info("Processing order payment.")
 
         if not isinstance(coffee_cost, float):
             raise TypeError("Invalid Type for 'coffee_cost': Expected a float value.")
 
+        if not isinstance(total_payment, float):
+            raise TypeError("Invalid Type for 'total_payment': Expected a float value.")
+
         if coffee_cost <= 0:
             raise cme.CoffeeMachineError(
                 f"Invalid coffee cost of: {coffee_cost}. Cost must be more than $0."
+            )
+
+        if total_payment <= 0:
+            raise cme.CoffeeMachineError(
+                f"Invalid total payment of: {total_payment}. Total payment must be more than $0."
             )
 
         return True

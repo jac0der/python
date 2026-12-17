@@ -86,7 +86,7 @@ def main() -> None:
 
                     print(inserted_coins)
                     print(payment_total)
-                    # coffeemachine.process_payment(coffee.cost)
+                    coffeemachine.process_payment(coffee.cost, payment_total)
 
                 else:
                     for message in insufficient_resources:
