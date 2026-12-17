@@ -160,7 +160,7 @@ class CoffeeMachine:
 
         return payment
 
-    def process_payment(self, coffee_cost: float, total_payment: float) -> bool:
+    def validate_payment(self, coffee_cost: float, total_payment: float) -> bool:
         """
         Evaluate whether or not payment entered by customer is sufficient to purchase coffee.
 
