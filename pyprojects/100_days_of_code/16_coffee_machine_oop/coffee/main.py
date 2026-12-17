@@ -79,7 +79,22 @@ def main() -> None:
                 if has_sufficient_resources:
                     logger.info("Resources are sufficient. Please insert coins.")
 
-                    coffeemachine.process_payment(coffee.cost)
+                    inserted_coins: dict[str, int] = coffeemachine.collect_coins()
+                    logger.info("Inserted coins: %s", inserted_coins)
+
+                    payment_total: float = coffeemachine.calculate_payment(
+                        inserted_coins
+                    )
+
+                    is_order_processed, change = coffeemachine.process_payment(
+                        coffee.cost, payment_total
+                    )
+
+                    if change > 0:
+                        print(f"Here is ${change} dollars in change.")
+
+                    if is_order_processed:
+                        print("making coffee...")
 
                 else:
                     for message in insufficient_resources:

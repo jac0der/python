@@ -59,19 +59,181 @@ class CoffeeMachine:
 
         return (has_sufficient_resource, insufficient_resources)
 
-    def process_payment(self, coffee_cost: float) -> True:
+    def collect_coins(self) -> dict[str, int]:
         """
-        Accept the coins from customer used to pay for the selected coffee drink.
+        Ask the customer for the coins to pay for the coffee.
+
+        Returns:
+                dict[str, int]: A dictionary mapping coin denominations
+                                        to their inserted quantities.
+        """
+        logger.info("Collecting coins from customer.")
+
+        customer_coins: dict[str, int] = {}
+
+        print("Please insert coins.")
+
+        for coin in self.__coins:
+            while True:
+                try:
+                    logger.debug("Getting coin amount for %s.", coin)
+
+                    inserted_coin = int(input(f"How many {coin}?: ").strip())
+                    logger.info(f"{coin} amount inserted: {inserted_coin}")
+
+                    if inserted_coin < 0:
+                        logger.warning(
+                            "Negative coin quantity entered for %s: %d",
+                            coin,
+                            inserted_coin,
+                        )
+                        print("Coin quantity cannot be negative.")
+                        continue
+
+                    customer_coins[coin] = inserted_coin
+
+                    logger.debug(
+                        "%s amount inserted: %d",
+                        coin,
+                        inserted_coin,
+                    )
+
+                    break
+
+                except ValueError as ex:
+                    logger.warning(
+                        "Invalid coin quantity for %s: %s",
+                        coin,
+                        ex,
+                    )
+
+                    print("Please enter a valid whole number.")
+
+        logger.info("Coin collection completed.")
+        return customer_coins
+
+    def calculate_payment(self, inserted_coins: dict[str, int]) -> float:
+        """
+        Calculate the total monetary value of the customer's
+            inserted coins.
+
+            Args:
+                inserted_coins (dict[str, int]): A dictionary mapping
+                    coin denominations to their inserted quantities.
+
+            Returns:
+                float: The total monetary value of the inserted coins.
+
+            Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If an unsupported coin or negative
+                    coin quantity is provided.
+        """
+        logger.info("Calculating payment from inserted coins.")
+
+        if not isinstance(inserted_coins, dict):
+            raise TypeError(
+                "Invalid Type for 'inserted_coins': Expected a dictionary value."
+            )
+
+        payment: float = 0.0
+        for coin, amount in inserted_coins.items():
+            if coin not in self.__coins:
+                raise cme.CoffeeMachineError(f"Unsupported coin denomination: {coin}.")
+
+            if not isinstance(amount, int) or isinstance(amount, bool):
+                raise TypeError(
+                    f"Invalid quantity type for {coin}: Expected an integer."
+                )
+
+            if amount < 0:
+                raise cme.CoffeeMachineError(
+                    f"Coin quantity for {coin} cannot be negative."
+                )
+
+            payment += amount * self.__coins[coin]
+
+        payment = round(payment, 2)
+
+        logger.info("Total payment calculated: $%.2f", payment)
+
+        return payment
+
+    def _validate_payment(self, coffee_cost: float, total_payment: float) -> bool:
+        """
+        Evaluate whether or not payment entered by customer is sufficient to purchase coffee.
 
         Args:
                 coffee_cost (float): The cost to make the selected coffee.
+                total_payment (float): Total monetary amount from coins inserted
+                                       by customer.
 
         Returns:
-                True if enough coins were inserted for coffee purchase, otherwise, false.
+                True if total payment covers cost of coffee, otherwise, false.
+
+        Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If a negative coffee_cost or total_payment is provided.
+        """
+        logger.info("Validating order payment.")
+
+        if not isinstance(coffee_cost, float):
+            raise TypeError("Invalid Type for 'coffee_cost': Expected a float value.")
+
+        if coffee_cost < 0:
+            raise cme.CoffeeMachineError(
+                f"Invalid coffee cost of: {coffee_cost}. Coffee cost cannot be negative."
+            )
+
+        if not isinstance(total_payment, float):
+            raise TypeError("Invalid Type for 'total_payment': Expected a float value.")
+
+        if total_payment < 0:
+            raise cme.CoffeeMachineError(
+                f"Invalid total payment of: {total_payment}. Total payment cannot be negative."
+            )
+
+        return total_payment >= coffee_cost
+
+    def process_payment(
+        self, coffee_cost: float, total_payment: float
+    ) -> tuple[bool, float]:
+        """
+        Process the payment for coffee.
+
+        Args:
+                coffee_cost (float): The cost to make the selected coffee.
+                total_payment (float): Total monetary amount from coins inserted
+                                       by customer.
+
+        Returns:
+                tuple[bool, float]: A tuple containing the payment status
+                and the change owed to the customer. If the payment
+                is unsuccessful, returns (False, 0.0).
+
+        Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If a negative coffee_cost or total_payment is provided.
         """
         logger.info("Processing order payment.")
-        print("Please insert coins.\n")
-        print(coffee_cost)
+
+        if not self._validate_payment(coffee_cost, total_payment):
+            logger.info("Insufficient payment. Payment rejected.")
+
+            return False, 0.0
+
+        logger.info(
+            "Payment of $%.2f successfully validated.",
+            total_payment,
+        )
+
+        change = round(total_payment - coffee_cost, 2)
+        self.__money = round(self.__money + coffee_cost, 2)
+
+        logger.info("Payment successfully processed.")
+        logger.debug("Change owed: $%.2f", change)
+
+        return (True, change)
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
