@@ -86,17 +86,15 @@ def main() -> None:
                         inserted_coins
                     )
 
-                    is_payment_valid: bool = coffeemachine.validate_payment(
+                    is_order_processed, change = coffeemachine.process_payment(
                         coffee.cost, payment_total
                     )
 
-                    if is_payment_valid:
-                        logger.info(
-                            "Payment of %s successfully validated.", payment_total
-                        )
+                    if change > 0:
+                        print(f"Here is ${change} dollars in change.")
 
-                    else:
-                        print("Sorry that's not enough money. Money refunded.")
+                    if is_order_processed:
+                        print("making coffee...")
 
                 else:
                     for message in insufficient_resources:

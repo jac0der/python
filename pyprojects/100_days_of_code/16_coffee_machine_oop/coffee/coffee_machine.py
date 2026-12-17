@@ -1,5 +1,4 @@
 import logging
-from cmath import log
 
 import coffee_machine_error as cme
 from menu import Menu
@@ -160,7 +159,7 @@ class CoffeeMachine:
 
         return payment
 
-    def validate_payment(self, coffee_cost: float, total_payment: float) -> bool:
+    def _validate_payment(self, coffee_cost: float, total_payment: float) -> bool:
         """
         Evaluate whether or not payment entered by customer is sufficient to purchase coffee.
 
@@ -195,6 +194,46 @@ class CoffeeMachine:
             )
 
         return total_payment >= coffee_cost
+
+    def process_payment(
+        self, coffee_cost: float, total_payment: float
+    ) -> tuple[bool, float]:
+        """
+        Process the payment for coffee.
+
+        Args:
+                coffee_cost (float): The cost to make the selected coffee.
+                total_payment (float): Total monetary amount from coins inserted
+                                       by customer.
+
+        Returns:
+                tuple[bool, float]: A tuple containing the payment status
+                and the change owed to the customer. If the payment
+                is unsuccessful, returns (False, 0.0).
+
+        Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If a negative coffee_cost or total_payment is provided.
+        """
+        logger.info("Processing order payment.")
+
+        if not self._validate_payment(coffee_cost, total_payment):
+            logger.info("Insufficient payment. Payment rejected.")
+
+            return False, 0.0
+
+        logger.info(
+            "Payment of $%.2f successfully validated.",
+            total_payment,
+        )
+
+        change = round(total_payment - coffee_cost, 2)
+        self.__money = round(self.__money + coffee_cost, 2)
+
+        logger.info("Payment successfully processed.")
+        logger.debug("Change owed: $%.2f", change)
+
+        return (True, change)
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
