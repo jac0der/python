@@ -60,6 +60,106 @@ class CoffeeMachine:
 
         return (has_sufficient_resource, insufficient_resources)
 
+    def collect_coins(self) -> dict[str, int]:
+        """
+        Ask the customer for the coins to pay for the coffee.
+
+        Returns:
+                dict[str, int]: A dictionary mapping coin denominations
+                                        to their inserted quantities.
+        """
+        logger.info("Collecting coins from customer.")
+
+        customer_coins: dict[str, int] = {}
+
+        print("Please insert coins.")
+
+        for coin in self.__coins:
+            while True:
+                try:
+                    logger.debug("Getting coin amount for %s.", coin)
+
+                    inserted_coin = int(input(f"How many {coin}?: ").strip())
+                    logger.info(f"{coin} amount inserted: {inserted_coin}")
+
+                    if inserted_coin < 0:
+                        logger.warning(
+                            "Negative coin quantity entered for %s: %d",
+                            coin,
+                            inserted_coin,
+                        )
+                        print("Coin quantity cannot be negative.")
+                        continue
+
+                    customer_coins[coin] = inserted_coin
+
+                    logger.debug(
+                        "%s amount inserted: %d",
+                        coin,
+                        inserted_coin,
+                    )
+
+                    break
+
+                except ValueError as ex:
+                    logger.warning(
+                        "Invalid coin quantity for %s: %s",
+                        coin,
+                        ex,
+                    )
+
+                    print("Please enter a valid whole number.")
+
+        logger.info("Coin collection completed.")
+        return customer_coins
+
+    def calculate_payment(self, inserted_coins: dict[str, int]) -> float:
+        """
+        Calculate the total monetary value of the customer's
+            inserted coins.
+
+            Args:
+                inserted_coins (dict[str, int]): A dictionary mapping
+                    coin denominations to their inserted quantities.
+
+            Returns:
+                float: The total monetary value of the inserted coins.
+
+            Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If an unsupported coin or negative
+                    coin quantity is provided.
+        """
+        logger.info("Calculating payment from inserted coins.")
+
+        if not isinstance(inserted_coins, dict):
+            raise TypeError(
+                "Invalid Type for 'inserted_coins': Expected a dictionary value."
+            )
+
+        payment: float = 0.0
+        for coin, amount in inserted_coins.items():
+            if coin not in self.__coins:
+                raise cme.CoffeeMachineError(f"Unsupported coin denomination: {coin}.")
+
+            if not isinstance(amount, int) or isinstance(amount, bool):
+                raise TypeError(
+                    f"Invalid quantity type for {coin}: Expected an integer."
+                )
+
+            if amount < 0:
+                raise cme.CoffeeMachineError(
+                    f"Coin quantity for {coin} cannot be negative."
+                )
+
+            payment += amount * self.__coins[coin]
+
+        payment = round(payment, 2)
+
+        logger.info("Total payment calculated: $%.2f", payment)
+
+        return payment
+
     def process_payment(self, coffee_cost: float) -> True:
         """
         Accept the coins from customer used to pay for the selected coffee drink.
@@ -81,72 +181,6 @@ class CoffeeMachine:
             )
 
         return True
-
-    def collect_coins(self) -> dict[str, int]:
-        """
-        Ask the customer for the coins to pay for the coffee.
-
-        Returns:
-                dict[str, int]: dictionary storing each coin entered and the amount.
-        """
-        logger.info("Collecting coins from customer.")
-        customer_coins = {}
-
-        print("Please insert coins.")
-
-        for coin in self.__coins:
-            while True:
-                try:
-                    logger.info(f"Getting coin amount for {coin}.")
-
-                    inserted_coin = int(input(f"How many {coin}?: ").strip())
-                    logger.info(f"{coin} amount inserted: {inserted_coin}")
-
-                    if inserted_coin <= 0:
-                        logger.warning(
-                            f"Invalid entry for {coin}. Please enter a positive interger value. \n"
-                        )
-                        print(
-                            f"Invalid entry for {coin}. Please enter a positive interger value. \n"
-                        )
-                        continue
-
-                    customer_coins[coin] = inserted_coin
-                    break
-
-                except ValueError as ex:
-                    logger.warning(
-                        f"Invalid entry for {coin}. Please enter an interger value. \n {ex}"
-                    )
-                    print(
-                        f"Invalid entry for {coin}. Please enter an interger value. \n {ex}"
-                    )
-
-        return customer_coins
-
-    def calculate_payment(self, inserted_coins: dict[str, int]) -> float:
-        """
-        Calculate the total value amount from the customer's inserted coins.
-
-        Args:
-            inserted_coins (dict[str, int]): The dictionary mapping the inserted coins and
-                                             amount entered.
-
-        Returns:
-                int: the total value amount from the coins entered.
-        """
-        logger.info("Calculating payment from inserted coins.")
-
-        if not isinstance(inserted_coins, dict):
-            raise TypeError(
-                "Invalid Type for 'inserted_coins': Expected a dictionary value."
-            )
-
-        payment: float = 0.0
-        for coin, amount in inserted_coins.items():
-            payment = payment + (amount * self.__coins[coin])
-
-        return payment
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
