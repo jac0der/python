@@ -181,15 +181,15 @@ class CoffeeMachine:
         if not isinstance(coffee_cost, float):
             raise TypeError("Invalid Type for 'coffee_cost': Expected a float value.")
 
+        if coffee_cost < 0:
+            raise cme.CoffeeMachineError(
+                f"Invalid coffee cost of: {coffee_cost}. Coffee cost cannot be negative."
+            )
+
         if not isinstance(total_payment, float):
             raise TypeError("Invalid Type for 'total_payment': Expected a float value.")
 
-        if coffee_cost <= 0:
-            raise cme.CoffeeMachineError(
-                f"Invalid coffee cost of: {coffee_cost}. Cost must be more than $0."
-            )
-
-        if total_payment <= 0:
+        if total_payment < 0:
             raise cme.CoffeeMachineError(
                 f"Invalid total payment of: {total_payment}. Total payment must be more than $0."
             )
