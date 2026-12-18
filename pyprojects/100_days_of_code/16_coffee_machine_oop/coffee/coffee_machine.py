@@ -1,4 +1,5 @@
 import logging
+import operator
 
 import coffee_machine_error as cme
 from coffee import Coffee
@@ -251,6 +252,49 @@ class CoffeeMachine:
 
         if not isinstance(coffee, Coffee):
             raise TypeError("Invalid Type for 'coffee': Expected a Coffee object.")
+
+        self._manage_resources(coffee.ingredients, True)
+
+    def _manage_resources(
+        self, ingredients: dict[str, int], unstock: bool = True
+    ) -> bool:
+        """
+        Reduce or add to the coffee machine ingredients.
+
+        Args:
+                ingredients (dict[str,int]): The ingredients amounts to deduct from the
+                                            coffee machine resources.
+                unstock (bool): Indicator to either stock the coffee machine or unstock resources.
+        Returns:
+                bool: True if resources were unstocked/stocked succeessfully, otherwise, False.
+        Raises:
+                TypeError: If an invalid argument type is provided.
+                CoffeeMachineError: If an unsupported ingredient is provided.
+        """
+        logger.info("Managing coffee machine resources.")
+
+        if not isinstance(ingredients, dict):
+            raise TypeError("Invalid Type for 'ingredients': Expected a dictionary {}.")
+
+        if not isinstance(unstock, bool):
+            raise TypeError("Invalid Type for 'unstock': Expected a dictionary bool.")
+
+        resourse_operation = None
+
+        if unstock:
+            resourse_operation = operator.sub
+        else:
+            resourse_operation = operator.add
+
+        for ingredient, amount in ingredients.items():
+            if ingredient not in self.__resources:
+                raise cme.CoffeeMachineError(f"Unknown ingredient: {ingredient}")
+
+            self.__resources[ingredient] = resourse_operation(
+                self.__resources[ingredient], amount
+            )
+
+        return True
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
