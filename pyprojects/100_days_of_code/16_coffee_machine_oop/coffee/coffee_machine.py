@@ -258,6 +258,7 @@ class CoffeeMachine:
         self.__manage_resources(coffee.ingredients, unstock=True)
 
         logger.info("%s successfully prepared.", coffee.name)
+        print(f"Here is your {coffee.name}. Enjoy!")
 
     # * makes every parameter following it a keyword-only parameter.
     def __manage_resources(
