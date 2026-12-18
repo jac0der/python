@@ -255,12 +255,12 @@ class CoffeeMachine:
 
         logger.info("Preparing %s.", coffee.name)
 
-        self._manage_resources(coffee.ingredients, unstock=True)
+        self.__manage_resources(coffee.ingredients, unstock=True)
 
         logger.info("%s successfully prepared.", coffee.name)
 
     # * makes every parameter following it a keyword-only parameter.
-    def _manage_resources(
+    def __manage_resources(
         self, ingredients: dict[str, int], *, unstock: bool = True
     ) -> None:
         """
@@ -287,10 +287,21 @@ class CoffeeMachine:
             )
 
         # Phase 1: Validate all ingredients.
+        # print(int(True))   # 1
+        # print(int(False))  # 0
+        """
+            Suppose someone passes the following ingredients to _manage_resources():
+            ingredients = {
+                "water": True,
+                "milk": False,
+                "coffee": 20,
+            }
+        """
         for ingredient, amount in ingredients.items():
             if ingredient not in self.__resources:
                 raise cme.CoffeeMachineError(f"Unknown ingredient: {ingredient}")
 
+            # in Python, bool is a subclass of int.
             if not isinstance(amount, int) or isinstance(amount, bool):
                 raise TypeError(
                     f"Invalid quantity type for '{ingredient}': Expected an integer."
@@ -330,7 +341,7 @@ class CoffeeMachine:
         """
         logger.info("Restocking coffee machine.")
 
-        self._manage_resources(ingredients, unstock=False)
+        self.__manage_resources(ingredients, unstock=False)
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
