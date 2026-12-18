@@ -239,62 +239,85 @@ class CoffeeMachine:
 
     def make_coffee(self, coffee: Coffee) -> None:
         """
-        Make the coffee order and reduce the resources based on the ingredients
-        used to make coffee.
+        Prepare the selected coffee and deduct its ingredients
+            from the coffee machine's available resources.
 
         Args:
-            coffee: The coffee to make.
+            coffee (Coffee): The coffee to prepare.
 
         Raises:
-                TypeError: If an invalid argument type is provided.
+            TypeError: If an invalid argument type is provided.
+            CoffeeMachineError: If the required resources cannot
+                be deducted.
         """
-        logger.info("Making coffee.")
-
         if not isinstance(coffee, Coffee):
             raise TypeError("Invalid Type for 'coffee': Expected a Coffee object.")
 
-        self._manage_resources(coffee.ingredients, True)
+        logger.info("Preparing %s.", coffee.name)
 
+        self._manage_resources(coffee.ingredients, unstock=True)
+
+        logger.info("%s successfully prepared.", coffee.name)
+
+    # * makes every parameter following it a keyword-only parameter.
     def _manage_resources(
-        self, ingredients: dict[str, int], unstock: bool = True
-    ) -> bool:
+        self, ingredients: dict[str, int], *, unstock: bool = True
+    ) -> None:
         """
-        Reduce or add to the coffee machine ingredients.
+        Add or deduct ingredients from the coffee machine's resources.
 
         Args:
-                ingredients (dict[str,int]): The ingredients amounts to deduct from the
-                                            coffee machine resources.
-                unstock (bool): Indicator to either stock the coffee machine or unstock resources.
-        Returns:
-                bool: True if resources were unstocked/stocked succeessfully, otherwise, False.
+            ingredients (dict[str, int]): Ingredient names and quantities
+                to add or deduct.
+            unstock (bool): True to deduct resources, False to add them.
+
         Raises:
-                TypeError: If an invalid argument type is provided.
-                CoffeeMachineError: If an unsupported ingredient is provided.
+            TypeError: If an invalid argument type is provided.
+            CoffeeMachineError: If an unsupported ingredient, negative
+                quantity or insufficient resource is encountered.
         """
         logger.info("Managing coffee machine resources.")
 
         if not isinstance(ingredients, dict):
-            raise TypeError("Invalid Type for 'ingredients': Expected a dictionary {}.")
+            raise TypeError("Invalid Type for 'ingredients': Expected a dictionary.")
 
         if not isinstance(unstock, bool):
-            raise TypeError("Invalid Type for 'unstock': Expected a dictionary bool.")
+            raise TypeError(
+                "Invalid Type for 'unstock': Expected a dictionary Boolean."
+            )
 
-        resourse_operation = None
-
-        if unstock:
-            resourse_operation = operator.sub
-        else:
-            resourse_operation = operator.add
-
+        # Phase 1: Validate all ingredients.
         for ingredient, amount in ingredients.items():
             if ingredient not in self.__resources:
                 raise cme.CoffeeMachineError(f"Unknown ingredient: {ingredient}")
 
-            self.__resources[ingredient] = resourse_operation(
+            if not isinstance(amount, int) or isinstance(amount, bool):
+                raise TypeError(
+                    f"Invalid quantity type for '{ingredient}': Expected an integer."
+                )
+
+            if amount < 0:
+                raise cme.CoffeeMachineError(
+                    f"Quantity for '{ingredient}' cannot be negative."
+                )
+
+            if unstock and amount > self.__resources[ingredient]:
+                raise cme.CoffeeMachineError(f"Insufficient resource: {ingredient}.")
+
+        # Phase 2: Modify resources after successful validation.
+        resource_operation = operator.sub if unstock else operator.add
+        for ingredient, amount in ingredients.items():
+            self.__resources[ingredient] = resource_operation(
                 self.__resources[ingredient], amount
             )
 
-        return True
+            logger.debug(
+                "Updated %s resource quantity: %d",
+                ingredient,
+                self.__resources[ingredient],
+            )
+
+        logger.info("Coffee machine resources successfully updated.")
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
