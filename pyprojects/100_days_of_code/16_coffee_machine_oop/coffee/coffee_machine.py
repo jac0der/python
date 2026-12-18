@@ -306,6 +306,7 @@ class CoffeeMachine:
 
         # Phase 2: Modify resources after successful validation.
         resource_operation = operator.sub if unstock else operator.add
+
         for ingredient, amount in ingredients.items():
             self.__resources[ingredient] = resource_operation(
                 self.__resources[ingredient], amount
@@ -318,6 +319,18 @@ class CoffeeMachine:
             )
 
         logger.info("Coffee machine resources successfully updated.")
+
+    def restock(self, ingredients: dict[str, int]) -> None:
+        """
+        Replenish the coffee machine's ingredients.
+
+        Args:
+            ingredients (dict[str, int]): Ingredient names and quantities
+                to add.
+        """
+        logger.info("Restocking coffee machine.")
+
+        self._manage_resources(ingredients, unstock=False)
 
     def __str__(self):
         """Generate a string representation (report) of the CoffeeMachine Object"""
