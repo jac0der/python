@@ -220,6 +220,7 @@ class CoffeeMachine:
         logger.info("Processing order payment.")
 
         if not self._validate_payment(coffee_cost, total_payment):
+            print("Insufficient payment. Payment rejected.")
             logger.info("Insufficient payment. Payment rejected.")
 
             return False, 0.0
