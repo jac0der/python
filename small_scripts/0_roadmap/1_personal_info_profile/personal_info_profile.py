@@ -17,7 +17,7 @@ from py_custom import jacexit, jaclog
 logger = jaclog.configure("profile", "./profile.log")
 
 
-def get_age(prompt_age: str) -> int:
+def get_age() -> int:
     """
     Get the age of user.
 
@@ -30,20 +30,25 @@ def get_age(prompt_age: str) -> int:
             PersonalInformationProfileError:If an invalid prompt value is passed.
             ValuError: If an invalid type was entered for age value.
     """
+    """
     if not isinstance(prompt_age, str):
         raise TypeError("Invalid Type for 'prompt': Expected a string value.")
 
     # if prompt is empty - invalid prompt
     if not prompt_age:
         raise cus_error.PersonalInformationProfileError("Invalid age prompt.")
-
+    """
     logger.info("Getting age.")
 
-    while True:
-        try:
-            age: int = int(input(const.PROMPT_QUESTION.format(prompt_age)).strip())
+    age_text = "age"
 
-            logger.info(const.USER_ENTRY_MESSAGE.format(age, prompt_age))
+    while True:
+        age_str: str = get_user_input(age_text)
+
+        try:
+            age: int = int(age_str)
+
+            logger.info(const.USER_ENTRY_MESSAGE.format(age, age_text))
 
             if age <= 0:
                 logger.warning(const.AGE_NON_NEGATIVE_WARNING)
@@ -76,7 +81,7 @@ def get_user_input(prompt_value: str) -> str:
         raise TypeError("Invalid Type for 'prompt': Expected a string value.")
 
     # if prompt is empty - invalid prompt
-    if not prompt_value:
+    if not prompt_value.strip():
         raise cus_error.PersonalInformationProfileError("Invalid prompt.")
 
     logger.info(f"Getting user input for {prompt_value}")
