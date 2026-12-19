@@ -1,1 +1,5 @@
 EXIT_MESSAGE: str = "Goodbye!"
+PROMPT_QUESTION: str = "What is your {0}? "
+USER_ENTRY_MESSAGE: str = "{0} entered for prompt {1}"
+AGE_NON_NEGATIVE_WARNING: str = "Age must be a non-negative value greater than 0."
+AGE_INVALID_TYPE_WARNING: str = "Invalid age entered, expecting an interger value. \n"
