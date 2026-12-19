@@ -9,6 +9,9 @@ Display answers with two decimal places.
 @author:: jac0der
 """
 
+from logging import log
+from operator import le
+
 import rec_calc_consts as const
 import rec_calc_error as cus_error
 from py_custom import jacexit, jaclog
@@ -70,6 +73,23 @@ def validate(length: int, width: int) -> None:
         raise cus_error.RectangleCalculatorError(
             "Non-negative value required for width."
         )
+
+
+def get_area(length: int, width: int) -> float:
+    """
+    Calculate the area of the rectangle.
+
+    Args:
+            length (int): The user inputed length of the rectangle.
+            width (int): The user inputed width of the rectangle.
+    """
+    validate(length, width)
+
+    logger.info("Calculating area of rectangle.")
+
+    area = round((length * width), 2)
+
+    return area
 
 
 def main() -> None:
