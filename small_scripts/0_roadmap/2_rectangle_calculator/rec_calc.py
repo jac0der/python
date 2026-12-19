@@ -41,6 +41,37 @@ def get_value(prompt: str) -> int:
             print(const.INVALID_TYPE_WARNING.format(prompt))
 
 
+def validate(length: int, width: int) -> None:
+    """
+    Ensure inputs for length and width are valid before using to
+    perform any calculations.
+
+    Args:
+            length (int): The user inputed length of the rectangle.
+            width (int): The user inputed width of the rectangle.
+
+    Raised:
+            TypeError: If an invalid argument type is provided.
+    """
+    logger.info("Performing validations")
+
+    if not isinstance(length, int):
+        raise TypeError("Invalid Type for 'length': Expected an int value.")
+
+    if length < 0:
+        raise cus_error.RectangleCalculatorError(
+            "Non-negative value required for length."
+        )
+
+    if not isinstance(width, int):
+        raise TypeError("Invalid Type for 'width': Expected an int value.")
+
+    if width < 0:
+        raise cus_error.RectangleCalculatorError(
+            "Non-negative value required for width."
+        )
+
+
 def main() -> None:
     """Main function to start the Rectangle Calculator Program."""
 
