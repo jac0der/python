@@ -11,6 +11,7 @@ Display answers with two decimal places.
 
 from logging import log
 from operator import le
+from typing import _ReturnT_nd_co
 
 import rec_calc_consts as const
 import rec_calc_error as cus_error
@@ -87,9 +88,26 @@ def get_area(length: int, width: int) -> float:
 
     logger.info("Calculating area of rectangle.")
 
-    area = round((length * width), 2)
+    area: float = round((length * width), 2)
 
     return area
+
+
+def get_perimeter(length: int, width: int) -> float:
+    """
+    Calculate the perimeter of the rectangle.
+
+    Args:
+            length (int): The user inputed length of the rectangle.
+            width (int): The user inputed width of the rectangle.
+    """
+    validate(length, width)
+
+    logger.info("Calculating perimeter of rectangle.")
+
+    perimeter: float = round((2 * length) + (2 * width), 2)
+
+    return perimeter
 
 
 def main() -> None:
