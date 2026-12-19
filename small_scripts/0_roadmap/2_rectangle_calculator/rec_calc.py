@@ -9,10 +9,6 @@ Display answers with two decimal places.
 @author:: jac0der
 """
 
-from logging import log
-from operator import le
-from typing import _ReturnT_nd_co
-
 import rec_calc_consts as const
 import rec_calc_error as cus_error
 from py_custom import jacexit, jaclog
@@ -118,6 +114,13 @@ def main() -> None:
 
         length: int = get_value("length")
         width: int = get_value("width")
+
+        area: float = get_area(length, width)
+        perimeter: float = get_perimeter(length, width)
+
+        print(
+            f"\nFor length {length} and width {width}: area = {area}; perimeter = {perimeter}\n"
+        )
 
     except TypeError:
         logger.exception("TypeError: ")
