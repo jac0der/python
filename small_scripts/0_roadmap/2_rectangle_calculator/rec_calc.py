@@ -9,8 +9,6 @@ Display answers with two decimal places.
 @author:: jac0der
 """
 
-from logging import log
-
 import rec_calc_consts as const
 import rec_calc_error as cus_error
 from py_custom import jacexit, jaclog
@@ -48,6 +46,9 @@ def main() -> None:
 
     try:
         logger.info("Starting the rectangle calculator program.")
+
+        length: int = get_value("length")
+        width: int = get_value("width")
 
     except TypeError:
         logger.exception("TypeError: ")
