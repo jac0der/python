@@ -26,18 +26,9 @@ def get_age() -> int:
     Returns:
             int: The age of the user.
     Raises:
-            TypeError: If an invalid argument type is provided.
             PersonalInformationProfileError:If an invalid prompt value is passed.
-            ValuError: If an invalid type was entered for age value.
     """
-    """
-    if not isinstance(prompt_age, str):
-        raise TypeError("Invalid Type for 'prompt': Expected a string value.")
 
-    # if prompt is empty - invalid prompt
-    if not prompt_age:
-        raise cus_error.PersonalInformationProfileError("Invalid age prompt.")
-    """
     logger.info("Getting age.")
 
     age_text = "age"
@@ -51,8 +42,8 @@ def get_age() -> int:
             logger.info(const.USER_ENTRY_MESSAGE.format(age, age_text))
 
             if age <= 0:
-                logger.warning(const.AGE_NON_NEGATIVE_WARNING)
-                print(const.AGE_NON_NEGATIVE_WARNING)
+                logger.warning(const.AGE_MUST_BE_POSITIVE_WARNING)
+                print(const.AGE_MUST_BE_POSITIVE_WARNING)
                 continue
 
             logger.info(f"Users age is: {age}")
@@ -75,7 +66,6 @@ def get_user_input(prompt_value: str) -> str:
     Raises:
             TypeError: If an invalid argument type is provided.
             PersonalInformationProfileError:If an invalid prompt value is passed.
-            ValuError: If an invalid type was entered for age.
     """
     if not isinstance(prompt_value, str):
         raise TypeError("Invalid Type for 'prompt': Expected a string value.")
@@ -84,9 +74,17 @@ def get_user_input(prompt_value: str) -> str:
     if not prompt_value.strip():
         raise cus_error.PersonalInformationProfileError("Invalid prompt.")
 
-    logger.info(f"Getting user input for {prompt_value}")
+    logger.info("Getting user input for %s", prompt_value)
 
-    user_input: str = input(const.PROMPT_QUESTION.format(prompt_value)).strip()
+    while True:
+        user_input: str = input(const.PROMPT_QUESTION.format(prompt_value)).strip()
+
+        if not user_input:  # input is empty.
+            logger.warning(const.USER_INPUT_WARNING.format(prompt_value))
+            print(const.USER_INPUT_WARNING.format(prompt_value))
+        else:
+            break
+
     logger.info(const.USER_ENTRY_MESSAGE.format(user_input, prompt_value))
 
     return user_input
@@ -97,8 +95,8 @@ def main() -> None:
     try:
         logger.info("Starting the personal information profile program.")
 
-        name: str = get_user_input("name")
-        age: int = get_age("age")
+        name: str = get_user_input("full name")
+        age: int = get_age()
         country: str = get_user_input("country")
         occupation: str = get_user_input("occupation")
 
