@@ -25,8 +25,6 @@ def get_age() -> int:
             prompt_age (str): The age string to ask user for age.
     Returns:
             int: The age of the user.
-    Raises:
-            PersonalInformationProfileError:If an invalid prompt value is passed.
     """
 
     logger.info("Getting age.")
